@@ -34,16 +34,20 @@ using UnityEngine;
 // and plays a looping walking sound while moving.
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(AudioSource))]
+
 public class LookToWalk : MonoBehaviour
 {
-    [SerializeField] private float walkingSpeed = 3.0f;
+    [SerializeField] private float walkingSpeed = 1.5f;
     [SerializeField] private AudioClip walkingAudioEffect;
 
     [Tooltip("How far down (in degrees) the user must look to start walking.")]
-    [SerializeField] private float minLookDownAngle = 35f;
+    [SerializeField] private float minLookDownAngle = 15f;
 
     [Tooltip("Looking further down than this (in degrees) stops walking. 90 means no upper limit.")]
-    [SerializeField] private float maxLookDownAngle = 75f;
+    [SerializeField] private float maxLookDownAngle = 45f;
+
+    [SerializeField] private Ftn.MinotaurMaze.MazeSession session;
+    [SerializeField] private Ftn.MinotaurMaze.GazeController gaze;
 
     private Camera mainCamera;
     private Rigidbody rb;
@@ -68,9 +72,30 @@ public class LookToWalk : MonoBehaviour
     private void Update()
     {
         float pitch = GetHeadPitch();
-        isWalking = pitch >= minLookDownAngle && pitch <= maxLookDownAngle;
+        if (session == null)
+        {
+            isWalking = pitch >= minLookDownAngle && pitch <= maxLookDownAngle;
+        }
+        else
+        {
+            isWalking = session.CanPlay
+                && session.movement == Ftn.MinotaurMaze.MazeSession.Travel.Walk
+                && (gaze == null || !gaze.Aiming)
+                && pitch > minLookDownAngle && pitch <= maxLookDownAngle;
+        }
 
         UpdateWalkingAudio();
+        if (session == null)
+{
+    isWalking = pitch >= minLookDownAngle && pitch <= maxLookDownAngle;
+}
+else
+{
+    isWalking = session.CanPlay
+        && session.movement == Ftn.MinotaurMaze.MazeSession.Travel.Walk
+        && (gaze == null || !gaze.Aiming)
+        && pitch > minLookDownAngle && pitch <= maxLookDownAngle;
+}
     }
 
     private void FixedUpdate()
@@ -105,8 +130,10 @@ public class LookToWalk : MonoBehaviour
 
     private void MovePlayer()
     {
-        Vector3 newPosition = rb.position + Time.fixedDeltaTime * walkingSpeed * GetWalkDirection();
+        float speed = session != null ? session.Speed : walkingSpeed;
+        Vector3 newPosition = rb.position + GetWalkDirection() * (speed * Time.fixedDeltaTime);
         rb.MovePosition(newPosition);
+
     }
 
     // Returns the direction the user is facing, flattened onto the ground plane,
