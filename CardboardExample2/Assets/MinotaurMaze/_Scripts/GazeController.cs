@@ -51,12 +51,6 @@ namespace Ftn.MinotaurMaze
                 leaveMapNode = false;
             }
 
-            if (!Aiming || used || !focus.Available)
-            {
-                elapsed = 0f;
-                progress.fillAmount = 0f;
-                return;
-            }
 
             elapsed += Time.unscaledDeltaTime;
             progress.fillAmount = Mathf.Clamp01(elapsed / session.Dwell);
