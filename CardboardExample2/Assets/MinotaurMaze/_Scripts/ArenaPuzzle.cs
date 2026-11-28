@@ -1,4 +1,5 @@
 using System.Threading.Tasks;
+using TMPro;
 using UnityEngine;
 
 namespace Ftn.MinotaurMaze
@@ -16,6 +17,7 @@ namespace Ftn.MinotaurMaze
         public float patrolSpeed = 1f, chargeSpeed = 2f, modelYawOffset;
         public AudioClip VictorySong, CageDoor, FlagSound, ChestThump;
         public AudioManager audioManager;
+        public TMP_Text text;
         
 
         bool towardB = true;
@@ -82,6 +84,7 @@ namespace Ftn.MinotaurMaze
                     Animator.SetTrigger("run");
                     banner.SetActive(false);
                     audioManager.PlaySound(FlagSound);
+                    text.text = "Minotaur je u kavezu! Potraži nešto da ga zarobiš.";
                     break;
                 case ArenaAction.Kind.Lever:
                     Current = Phase.Closing;
@@ -90,7 +93,7 @@ namespace Ftn.MinotaurMaze
                     cageDoor.Close();
                     audioManager.PlaySound(CageDoor);
                     chest.Unlock();
-                    
+                    text.text = "Minotaur je zarobljen! Blago je tvoje!";
                     break;
                 case ArenaAction.Kind.Chest:
                     Current = Phase.ChestOpened;
@@ -101,6 +104,7 @@ namespace Ftn.MinotaurMaze
                     await Task.Delay(2000);
                     audioManager.PlayMusic(VictorySong, 100);
                     minotaur.rotation = Quaternion.Euler(0, 180, 0);
+                    text.text = "Uživaj u pobedi!";
                     break;
             }
         }
