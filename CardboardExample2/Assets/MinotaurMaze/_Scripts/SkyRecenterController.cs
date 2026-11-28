@@ -16,7 +16,6 @@ namespace Ftn.MinotaurMaze
             transform.position = new Vector3(head.position.x, 8f, head.position.z);
             bool lookingUp = head.forward.y > Mathf.Sin(70f * Mathf.Deg2Rad);
             skyPanel.SetActive(lookingUp && !armed);
-            // Capture the requested forward direction once the head is near level.
             if (!armed || Mathf.Abs(head.forward.y) > 0.34f) return;
             armed = false;
     #if UNITY_ANDROID && !UNITY_EDITOR

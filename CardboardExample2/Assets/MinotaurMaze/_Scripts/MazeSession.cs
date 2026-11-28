@@ -8,7 +8,7 @@ namespace Ftn.MinotaurMaze
         public Travel movement;
         [SerializeField, Range(0, 2)] int speedIndex = 1;
         [SerializeField, Range(0, 2)] int dwellIndex = 1;
-        readonly float[] speeds = { 1f, 1.3f, 1.8f };
+        readonly float[] speeds = { 1.3f, 1.8f, 3f };
         readonly float[] durations = { 1f, 1.5f, 2f };
         public int SpeedIndex => speedIndex;
         public float Speed => speeds[speedIndex];

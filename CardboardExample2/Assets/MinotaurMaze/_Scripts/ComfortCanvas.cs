@@ -51,9 +51,9 @@ namespace Ftn.MinotaurMaze
         IEnumerator Travel(Vector3 landing)
         {
             session.Teleporting = true;
+
             yield return Fade(1f);
-            // Display one fully black frame before moving the rig.
-            yield return null;
+            yield return new WaitForSecondsRealtime(0.5f); 
             playerBody.linearVelocity = Vector3.zero;
             playerBody.angularVelocity = Vector3.zero;
             playerBody.position = landing;
@@ -61,18 +61,30 @@ namespace Ftn.MinotaurMaze
                 global::AudioManager.Instance.PlaySound(teleportSound);
             previousPosition = landing;
             movedAtLastStep = false;
+            yield return new WaitForSecondsRealtime(0.5f);
+
             yield return Fade(0f);
             session.Teleporting = false;
         }
 
         IEnumerator Fade(float goal)
         {
-            while (blackout.color.a != goal)
+            if (blackout == null) yield break;
+
+            goal = Mathf.Clamp01(goal);
+            if (goal > 0f && !blackout.gameObject.activeSelf)
+                blackout.gameObject.SetActive(true);
+
+            while (!Mathf.Approximately(blackout.color.a, goal))
             {
                 SetAlpha(blackout, Mathf.MoveTowards(blackout.color.a, goal,
                     Time.unscaledDeltaTime / Mathf.Max(0.04f, fadeSeconds)));
                 yield return null;
             }
+
+            SetAlpha(blackout, goal);
+            if (goal <= 0f)
+                blackout.gameObject.SetActive(false);
         }
     }
 }

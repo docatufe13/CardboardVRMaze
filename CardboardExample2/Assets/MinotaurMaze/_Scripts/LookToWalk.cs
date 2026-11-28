@@ -77,14 +77,14 @@ public class LookToWalk : MonoBehaviour
             isWalking = pitch >= minLookDownAngle && pitch <= maxLookDownAngle;
         }
         else
-        {
+        { 
             isWalking = session.CanPlay
                 && session.movement == Ftn.MinotaurMaze.MazeSession.Travel.Walk
                 && (gaze == null || !gaze.Aiming)
                 && pitch > minLookDownAngle && pitch <= maxLookDownAngle;
-        }
+    }
 
-        UpdateWalkingAudio();
+    UpdateWalkingAudio();
         if (session == null)
 {
     isWalking = pitch >= minLookDownAngle && pitch <= maxLookDownAngle;

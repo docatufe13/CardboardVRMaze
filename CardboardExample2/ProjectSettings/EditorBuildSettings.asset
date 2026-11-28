@@ -4,6 +4,9 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/MinotaurMaze.unity
+    guid: 0e691d7ae1255a643981197621484dff
   m_configObjects:
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 7fd6ff59364e5a042a37f0f6dec46e07, type: 2}

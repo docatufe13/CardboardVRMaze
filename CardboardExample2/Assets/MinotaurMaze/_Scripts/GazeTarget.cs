@@ -9,11 +9,9 @@ namespace Ftn.MinotaurMaze
 
         public bool Available => receiver != null && receiver.isActiveAndEnabled
             && receiver is IInteractable action && action.Available;
-
-        // The course Cardboard reticle sends these messages to the hit collider's GameObject.
         public void OnPointerEnter()
         {
-            if (isActiveAndEnabled && gameObject.layer == 6 && controller != null)
+            if (isActiveAndEnabled && (gameObject.layer == 6 || gameObject.layer == 3) && controller != null)
                 controller.BeginFocus(this);
         }
 

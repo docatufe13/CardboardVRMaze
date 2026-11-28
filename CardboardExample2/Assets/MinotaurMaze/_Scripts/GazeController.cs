@@ -13,7 +13,7 @@ namespace Ftn.MinotaurMaze
         bool used;
         bool leaveMapNode;
 
-        public bool Aiming => focus != null && focus.isActiveAndEnabled && !session.Teleporting;
+        public bool Aiming => focus != null && focus.isActiveAndEnabled;
 
         public void BeginFocus(GazeTarget target)
         {
@@ -47,10 +47,16 @@ namespace Ftn.MinotaurMaze
 
             if (leaveMapNode)
             {
-               // if (focus != null && focus.TryGetComponent(out MiniMapNode _)) return;
+                if (focus != null && focus.TryGetComponent(out MiniMapNode _)) return;
                 leaveMapNode = false;
             }
 
+            if (!Aiming || used || !focus.Available)
+            {
+                elapsed = 0f;
+                progress.fillAmount = 0f;
+                return;
+            }
 
             elapsed += Time.unscaledDeltaTime;
             progress.fillAmount = Mathf.Clamp01(elapsed / session.Dwell);
